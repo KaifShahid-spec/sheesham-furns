@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { WHATSAPP_LINK } from "@/lib/constants";
 import { useCart } from "@/context/CartContext";
@@ -31,13 +30,10 @@ export default function ProductInfo({ product }: ProductInfoProps) {
 
   return (
     <div className="space-y-5 md:space-y-6">
-      
-      {/* Product Name */}
       <h1 className="text-2xl md:text-4xl lg:text-5xl font-serif text-gray-900 leading-tight">
         {product.name}
       </h1>
 
-      {/* Price on Request Box */}
       <div className="bg-gradient-to-r from-amber-50 to-stone-50 border-l-4 border-amber-700 py-4 px-4 md:px-6 rounded-r-lg">
         <div className="flex items-center gap-2 mb-2">
           <svg className="w-5 h-5 md:w-6 md:h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -52,7 +48,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </p>
       </div>
 
-      {/* Specs Table - Stacked on mobile */}
       <div className="border-t border-b border-gray-200 divide-y divide-gray-100">
         {product.material && (
           <div className="flex flex-col md:flex-row md:justify-between py-3 md:py-4">
@@ -74,7 +69,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         )}
       </div>
 
-      {/* Buttons Stacked properly */}
       <div className="space-y-3">
         <button
           onClick={handleAddToWishlist}
@@ -99,7 +93,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </a>
       </div>
 
-      {/* Trust badges */}
       <div className="grid grid-cols-2 gap-2 md:gap-3 pt-4 md:pt-6 border-t border-gray-200">
         <div className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm text-gray-700">
           <svg className="w-4 h-4 md:w-5 md:h-5 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -113,7 +106,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
           </svg>
           1-Year Warranty
         </div>
-        {/* ... (baki 2 badges same rahenge) */}
       </div>
     </div>
   );

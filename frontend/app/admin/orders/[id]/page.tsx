@@ -49,7 +49,9 @@ export default function OrderDetailPage() {
     async function fetchOrder() {
       try {
         const token = getAdminToken();
-        const response = await fetch(`${API_URL}/api/orders/${orderId}`);
+        const response = await fetch(`${API_URL}/api/orders/${orderId}`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
 
         if (!response.ok) {
           throw new Error("Order not found");
@@ -102,7 +104,6 @@ export default function OrderDetailPage() {
     }
   };
 
-  // Helper: Parse items safely
   const getItems = (items: OrderDetail["items"]): OrderItem[] => {
     if (!items) return [];
     if (Array.isArray(items)) return items;
@@ -164,9 +165,7 @@ export default function OrderDetailPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Customer Information */}
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="font-bold text-gray-800 mb-4">
               Customer Information
@@ -208,7 +207,6 @@ export default function OrderDetailPage() {
             </div>
           </div>
 
-          {/* Items */}
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="font-bold text-gray-800 mb-4">
               Items ({orderItems.length})
@@ -245,7 +243,6 @@ export default function OrderDetailPage() {
               </div>
             )}
 
-            {/* Totals */}
             <div className="mt-6 pt-4 border-t border-gray-200 space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-500">Subtotal</span>
@@ -264,7 +261,6 @@ export default function OrderDetailPage() {
             </div>
           </div>
 
-          {/* Notes */}
           {order.notes && (
             <div className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="font-bold text-gray-800 mb-3">
@@ -277,9 +273,7 @@ export default function OrderDetailPage() {
           )}
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-6">
-          {/* Update Status */}
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="font-bold text-gray-800 mb-4">Update Status</h2>
 
@@ -328,7 +322,6 @@ export default function OrderDetailPage() {
             </div>
           </div>
 
-          {/* Payment Info */}
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="font-bold text-gray-800 mb-4">Payment</h2>
             <div className="space-y-3 text-sm">

@@ -82,7 +82,6 @@ export default function ProductReviews({
         throw new Error(data.error || "Failed to submit review");
       }
 
-      // Refresh reviews after submit
       const refreshRes = await fetch(
         `${API_URL}/api/reviews/product/${productId}`
       );
@@ -118,12 +117,10 @@ export default function ProductReviews({
     );
   };
 
-  // Don't show anything while loading
   if (loading) return null;
 
   return (
     <section className="mt-20 pt-12 border-t border-gray-200">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
         <div>
           <p className="text-xs text-amber-700 uppercase tracking-[0.3em] font-bold mb-2">
@@ -132,6 +129,9 @@ export default function ProductReviews({
           <h2 className="text-3xl md:text-4xl font-serif text-gray-900">
             What Our Customers <em className="italic text-amber-700">Say</em>
           </h2>
+          <p className="text-sm text-gray-500 mt-2">
+            Reviews for <span className="font-medium text-gray-700">{productName}</span>
+          </p>
         </div>
 
         {!showForm && (
@@ -144,14 +144,12 @@ export default function ProductReviews({
         )}
       </div>
 
-      {/* Success Message */}
       {submitted && (
         <div className="bg-green-50 border border-green-200 text-green-800 px-5 py-4 rounded-lg mb-8">
           ✓ Thank you! Your review has been posted.
         </div>
       )}
 
-      {/* Review Stats — only if reviews exist */}
       {stats.total > 0 && (
         <div className="bg-stone-50 rounded-lg p-6 mb-10 flex flex-col md:flex-row items-center gap-8">
           <div className="text-center">
@@ -189,14 +187,13 @@ export default function ProductReviews({
         </div>
       )}
 
-      {/* Review Form */}
       {showForm && (
         <form
           onSubmit={handleSubmit}
           className="bg-white border border-gray-200 rounded-lg p-6 mb-10"
         >
           <h3 className="font-bold text-gray-800 mb-5 text-lg">
-            Share Your Experience
+            Share Your Experience with {productName}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -292,7 +289,6 @@ export default function ProductReviews({
         </form>
       )}
 
-      {/* Reviews List — only if reviews exist */}
       {reviews.length > 0 && (
         <div className="space-y-5">
           {reviews.map((review) => (
