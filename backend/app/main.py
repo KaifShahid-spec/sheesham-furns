@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.config import settings
 from app.middleware.cors import setup_cors
 from app.middleware.error_handler import setup_error_handlers
+from app.middleware.auth_middleware import setup_auth_middleware
 from app.routers import (
     health,
     categories,
@@ -29,13 +30,19 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# Setup CORS
+# ============================================================
+# MIDDLEWARE SETUP (Order matters!)
+# 1. CORS first — so every response (even errors) gets CORS headers
+# 2. Auth middleware next — protects admin routes
+# 3. Error handlers last — catches unhandled exceptions
+# ============================================================
 setup_cors(app)
-
-# Setup error handlers
+setup_auth_middleware(app)
 setup_error_handlers(app)
 
-# Register all routers
+# ============================================================
+# REGISTER ROUTERS
+# ============================================================
 app.include_router(health.router)
 app.include_router(categories.router)
 app.include_router(products.router)

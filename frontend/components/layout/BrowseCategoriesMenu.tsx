@@ -13,12 +13,15 @@ export default function BrowseCategoriesMenu() {
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
+      {/* Button — Mobile par sirf ☰ icon, Desktop par text + arrow */}
       <button
-        className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-gray-700 hover:text-amber-700 transition-colors"
+        className="flex items-center gap-2 px-3 md:px-4 py-3 text-sm font-medium text-gray-700 hover:text-amber-700 transition-colors"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="Browse Categories"
       >
+        {/* Hamburger Icon — sab par visible */}
         <svg
-          className="w-4 h-4"
+          className="w-5 h-5 md:w-4 md:h-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -30,9 +33,15 @@ export default function BrowseCategoriesMenu() {
             d="M4 6h16M4 12h16M4 18h16"
           />
         </svg>
-        <span>BROWSE CATEGORIES</span>
+
+        {/* Text — sirf desktop (md+) par dikhega */}
+        <span className="hidden md:inline">BROWSE CATEGORIES</span>
+
+        {/* Arrow — sirf desktop (md+) par dikhega */}
         <svg
-          className={`w-3 h-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`hidden md:block w-3 h-3 transition-transform ${
+            isOpen ? "rotate-180" : ""
+          }`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -46,13 +55,15 @@ export default function BrowseCategoriesMenu() {
         </svg>
       </button>
 
+      {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute left-0 top-full z-50 w-72 bg-white shadow-lg border border-gray-200 py-2">
+        <div className="absolute left-0 top-full z-50 w-64 md:w-72 bg-white shadow-lg border border-gray-200 py-2 rounded-b-md">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               href={`/shop/${cat.slug}`}
               className="block px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-800 transition-colors"
+              onClick={() => setIsOpen(false)}
             >
               {cat.name}
             </Link>
@@ -61,6 +72,7 @@ export default function BrowseCategoriesMenu() {
           <Link
             href="/custom-design"
             className="block px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-50"
+            onClick={() => setIsOpen(false)}
           >
             Customize Furniture Enquiry
           </Link>
