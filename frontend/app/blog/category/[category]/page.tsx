@@ -1,3 +1,11 @@
+export async function generateStaticParams() {
+  return [
+    { category: "buying-guides" },
+    { category: "care-tips" },
+    { category: "craftsmanship" },
+  ];
+}
+
 export default function Page() {
   return (
     <div className="p-8">
