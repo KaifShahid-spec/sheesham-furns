@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  images: { unoptimized: true },
-  trailingSlash: true,
   eslint: { ignoreDuringBuilds: true },
+  // output: "export" hata do
 };
 
 export default nextConfig;
